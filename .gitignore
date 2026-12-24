@@ -6,3 +6,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+
+# 限定公開・非公開の回のURLと題が入っている。このリポジトリは公開なので載せない
+# （手元の作業用。サイトへは postbuild.mjs が公開中の回だけにして配る）
+public/data/episodes.json
