@@ -10,6 +10,9 @@ import { parseSiteMd, blocksToHtml, compareEp, unescapeHtml } from "./render.mjs
 // プロジェクトルートを cwd にして走るので、そちらを基準にする。
 const ROOT = process.cwd();
 const EP_JSON = path.join(ROOT, "public", "data", "episodes.json");
+// episodes.json は限定公開・非公開の回を含むのでgit管理外。GitHubからの自動ビルドには無い。
+// そのときは公開中の回だけの控え（手元のビルドで postbuild.mjs が作り直す。要コミット）を読む。
+const EP_PUBLIC_JSON = path.join(ROOT, "src", "data", "episodes.public.json");
 const MD_DIR = path.join(ROOT, "src", "episodes-md");
 // 記事HTMLは src/articles-src/ にある。related のラベルはそこから引く
 const ARTICLES_DIR = path.join(ROOT, "src", "articles-src");
@@ -37,7 +40,8 @@ export function articleTitle(href) {
 }
 
 export function loadEpisodes() {
-  const records = JSON.parse(fs.readFileSync(EP_JSON, "utf-8"));
+  const src = fs.existsSync(EP_JSON) ? EP_JSON : EP_PUBLIC_JSON;
+  const records = JSON.parse(fs.readFileSync(src, "utf-8"));
 
   const withBody = records
     .map((rec) => {

@@ -1,6 +1,7 @@
 // astro build のあとに走る。
 //  1. _redirects を dist へ置く（Astroは public/ のアンダースコア始まりを運ばない）
 //  2. 拡張子なしURL → .html の301を、実在するページから生成して足す
+//  3. dist の episodes.json から公開中以外の回を落とす
 //
 // GitHub Pages時代は /articles/foo と /articles/foo.html の両方が200だった。
 // Cloudflareの html_handling:"none" では拡張子なしが404になるため、
@@ -37,3 +38,21 @@ const out = [
 
 fs.writeFileSync(path.join(DIST, "_redirects"), out);
 console.log(`_redirects: 拡張子なしURLの301を ${rules.length} 件生成`);
+
+// public/data/episodes.json は手元の作業用に、限定公開・非公開の回も全部持っている。
+// そのまま配ると、限定公開のURLと公開前の題が誰でも読める（2026-12-24まで載っていた）。
+// 配る側だけ公開中に絞る。手元のファイルは変えない。
+// 本番のこのファイルは gas/publishThreads.gs が読む（公開中の本編しか使わない）。
+const EP_JSON = path.join(DIST, "data", "episodes.json");
+// GitHubからの自動ビルドには手元のファイルが無いので、公開中だけの控えを使う。
+const EP_PUBLIC_JSON = path.join(ROOT, "src", "data", "episodes.public.json");
+const hasLocal = fs.existsSync(EP_JSON);
+const all = JSON.parse(fs.readFileSync(hasLocal ? EP_JSON : EP_PUBLIC_JSON, "utf-8"));
+const open = all.filter((r) => r.privacy === "public");
+if (!open.length) throw new Error("episodes.json に公開中の回が無い。配らずに止める");
+const openJson = JSON.stringify(open, null, 2) + "\n";
+fs.mkdirSync(path.dirname(EP_JSON), { recursive: true });
+fs.writeFileSync(EP_JSON, openJson);
+// 控えは手元のビルドのたびに作り直す。変わったら新しい回と一緒にコミットする。
+if (hasLocal) fs.writeFileSync(EP_PUBLIC_JSON, openJson);
+console.log(`episodes.json: 公開中 ${open.length} 件だけ残した（${all.length - open.length} 件を除外）`);

@@ -66,8 +66,9 @@ const crumbs = {
   <div class="breadcrumb"><a href="../index.html">ホーム</a> › <a href="index.html">エピソード</a> › {fullTitle}</div>
 
   <header class="article-header">
-    <div class="ep-badge"><span class="season-tag">SEASON {rec.season}</span><span class="ep-tag">{rec.ep}</span></div>
+    <div class="ep-badge"><span class="season-tag">シーズン{rec.season}</span><span class="ep-tag">{rec.ep}</span></div>
     <h1>{rec.title}</h1>
+    {rec.lead && <p class="ep-lead">{rec.lead}</p>}
     <div class="article-meta">{rec.published} 配信</div>
   </header>
 

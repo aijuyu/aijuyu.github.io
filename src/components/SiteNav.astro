@@ -1,0 +1,15 @@
+---
+// 全ページ共通の上の帯。トップ（public/index.html）と scripts/build_episodes.py の一覧にも同じものを手で置いている。
+// base はトップへの相対パス（記事・エピソードは "../"、お問い合わせ等は "./"）。
+const { base = "../" } = Astro.props;
+---
+<nav class="sitebar" aria-label="サイト内">
+  <a href={`${base}index.html`} class="nav-logo">医局の外で会いましょう</a>
+  <div class="nav-links">
+    <a href={`${base}index.html#about`}>番組について</a>
+    <a href={`${base}index.html#profiles`}>パーソナリティ</a>
+    <a href={`${base}episodes/index.html`}>エピソード一覧</a>
+    <a href={`${base}articles/index.html`}>記事一覧</a>
+    <a href={`${base}index.html#membership`}>メンバーシップ</a>
+  </div>
+</nav>

@@ -1,0 +1,40 @@
+---
+// プライバシーポリシー・お問い合わせのような、本文だけの固定ページの外枠。
+// トップ（public/index.html）と同じ色とフォントに寄せている。
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteNav from "./SiteNav.astro";
+
+const { title, desc, path, kick } = Astro.props;
+const SITE = "https://ikyokunosoto.com";
+---
+<BaseLayout
+  title={`${title}｜医局の外で会いましょう`}
+  desc={desc}
+  canonical={`${SITE}/${path}`}
+  ogTitle={title}
+  ogType="website"
+  ogImage={`${SITE}/ogp-social.jpg`}
+  stylesheets={["articles/style.css"]}
+>
+  <SiteNav base="./" />
+  <main class="pp">
+    <p class="pp-kick">{kick}</p>
+    <h1>{title}</h1>
+    <slot />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style is:global>
+  /* 色・書体・帯・フッターは articles/style.css。ここは本文の幅と見出しだけ */
+  .pp { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  .pp-kick { margin: 0; font-size: 14px; color: var(--accent-2); font-weight: 500; }
+  .pp h1 { font-family: var(--font-head); color: var(--navy); font-size: clamp(28px, 4vw, 36px); line-height: 1.4; margin: 4px 0 32px; padding-bottom: 16px; border-bottom: 2px solid var(--rule-strong); }
+  .pp h2 { font-family: var(--font-head); color: var(--navy); font-size: 21px; margin: 40px 0 8px; padding-top: 12px; border-top: 1px solid var(--rule-strong); }
+  .pp p, .pp li { font-size: 16px; }
+  .pp p + p { margin-top: 14px; }
+  .pp ul { padding-left: 1.4em; margin: 12px 0; }
+  .pp a { color: var(--navy); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .pp .small { font-size: 13px; color: var(--muted); margin-top: 40px; }
+</style>

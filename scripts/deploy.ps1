@@ -29,10 +29,27 @@ if (-not (Test-Path $dist)) {
     exit 1
 }
 
-if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+# 前回の作業フォルダを消す。PS5.1 の Remove-Item は node_modules のジャンクションが
+# あると黙って消し残すことがあり、残った dist の中へ新しい dist が dist\dist として
+# 入り込んで、古い中身が配られ続けた（2026-12-11〜15、吹き出しのデータが404）。
+# ジャンクションは cmd の rmdir で外し（実体は消えない）、フォルダも cmd で消して、
+# 消えたことを確かめてから先へ進む。
+if (Test-Path $stage) {
+    $oldLink = Join-Path $stage "node_modules"
+    if (Test-Path $oldLink) { cmd /c rmdir "$oldLink" | Out-Null }
+    cmd /c rmdir /s /q "$stage" | Out-Null
+}
+if (Test-Path $stage) {
+    Write-Error "作業フォルダ $stage を消せなかった。手で消してからやり直す"
+    exit 1
+}
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 Copy-Item $dist (Join-Path $stage "dist") -Recurse -Force
+if (Test-Path (Join-Path $stage "dist\dist")) {
+    Write-Error "dist\dist ができている（古い作業フォルダが残っていた）。配らずに止める"
+    exit 1
+}
 Copy-Item (Join-Path $root "wrangler.jsonc") (Join-Path $stage "wrangler.jsonc") -Force
 
 $link = Join-Path $stage "node_modules"

@@ -1,0 +1,37 @@
+{
+  "formId": "16M4pqAGEJPaab8KnwPADvOyAXCkVBbYqtu5fqA7TJd4",
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLScjclMHVSArLj6U83AopadLg-TfftyfGmFi_UvZms9B96W0aQ/formResponse",
+  "kinds": [
+    "番組へのご感想・ご質問",
+    "出演・取材のご依頼",
+    "協業・スポンサーのご相談",
+    "その他"
+  ],
+  "fields": {
+    "kind": {
+      "entry": "entry.235367958",
+      "label": "お問い合わせの種類",
+      "required": true
+    },
+    "name": {
+      "entry": "entry.721312007",
+      "label": "お名前（ニックネーム可）",
+      "required": true
+    },
+    "org": {
+      "entry": "entry.208505924",
+      "label": "会社名・所属",
+      "required": false
+    },
+    "email": {
+      "entry": "entry.849242253",
+      "label": "メールアドレス",
+      "required": true
+    },
+    "body": {
+      "entry": "entry.1371032071",
+      "label": "お問い合わせ内容",
+      "required": true
+    }
+  }
+}
